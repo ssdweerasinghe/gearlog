@@ -1,4 +1,4 @@
-package com.example.gearlog
+package com.example.gearlog_application
 
 import io.flutter.embedding.android.FlutterActivity
 

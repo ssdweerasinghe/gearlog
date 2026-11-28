@@ -1,6 +1,6 @@
 {
-    "name": "gearlog",
-    "short_name": "gearlog",
+    "name": "gearlog_application",
+    "short_name": "gearlog_application",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
