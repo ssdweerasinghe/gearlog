@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /vehicles/{vid} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && request.resource.data.odometerKm is number && request.resource.data.odometerKm >= 0;
+        // Odometer can never go down (TC3).
+        allow update: if isOwner(uid) && request.resource.data.odometerKm is number
+          && request.resource.data.odometerKm >= resource.data.odometerKm;
+
+        match /records/{rid} {
+          allow read, delete: if isOwner(uid);
+          allow create, update: if isOwner(uid)
+            && request.resource.data.odometerKm is number && request.resource.data.odometerKm >= 0
+            && request.resource.data.totalCost is number && request.resource.data.totalCost >= 0;
+        }
+        match /schedules/{k} { allow read, write: if isOwner(uid); }
+        match /documents/{d} { allow read, write: if isOwner(uid); }
+        match /files/{f} {
+          allow read, delete: if isOwner(uid);
+          allow create: if isOwner(uid) && request.resource.data.size is number && request.resource.data.size < 900000;
+        }
+        match /chats/{c} {
+          allow read, write: if isOwner(uid);
+          match /messages/{m} { allow read, write: if isOwner(uid); }
+        }
+      }
+      match /alerts/{a} { allow read, write: if isOwner(uid); }
+      match /usage/{d} { allow read, write: if isOwner(uid); }
+
+      match /technicianRequests/{t} {
+        allow read, update, delete: if isOwner(uid);
+        // A garage can only create a request with a valid, unexpired code issued by THIS owner.
+        allow create: if signedIn()
+          && request.resource.data.submittedBy == request.auth.uid
+          && request.resource.data.status == 'pending'
+          && exists(/databases/$(db)/documents/technicianCodes/$(request.resource.data.codeHash))
+          && get(/databases/$(db)/documents/technicianCodes/$(request.resource.data.codeHash)).data.ownerUid == uid
+          && get(/databases/$(db)/documents/technicianCodes/$(request.resource.data.codeHash)).data.expiresAt > request.time;
+      }
+    }
+
+    match /technicianCodes/{h} {
+      allow get: if signedIn() && resource.data.expiresAt > request.time;
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Passport: the document id is the SHA-256 of a secret token. Anyone holding the token can GET it
+    // while it is valid; nobody can list or search. The owner manages their own.
+    match /passports/{h} {
+      allow get: if (resource.data.revoked == false && resource.data.expiresAt > request.time)
+                 || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Manual text chunks are loaded by an admin script (service account bypasses rules).
+    match /kb_chunks/{id} { allow read: if signedIn(); allow write: if false; }
+  }
+}

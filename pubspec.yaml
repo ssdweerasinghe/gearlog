@@ -1,0 +1,51 @@
+name: gearlog
+description: GearLog - Smart Vehicle Lifecycle, Predictive Maintenance & Digital Service Passport Engine
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+
+# Versions are caret ranges from the report's package list. Run `flutter pub upgrade`
+# and read each package's changelog; FlutterFire packages must be upgraded together.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  google_sign_in: ^6.2.2
+  firebase_ai: ^2.3.0   # Gemini Developer API via Firebase AI Logic (free tier, no billing)
+  crypto: ^3.0.5
+
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.3.0
+
+  image_picker: ^1.1.2
+  image: ^4.2.0
+  google_mlkit_text_recognition: ^0.13.1
+
+  qr_flutter: ^4.1.0
+  fl_chart: ^0.69.0
+  pdf: ^3.11.1
+  printing: ^5.13.3
+
+  flutter_local_notifications: ^17.2.3
+  timezone: ^0.9.4
+
+  intl: 0.20.3
+  connectivity_plus: ^6.0.5
+  url_launcher: ^6.3.0
+  share_plus: ^10.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true

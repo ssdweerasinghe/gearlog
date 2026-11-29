@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+.flutter-plugins*
+scripts/node_modules/
+serviceAccountKey*.json
+*.keystore
+key.properties
+android/app/google-services.json
+.firebase/
+firebase-debug.log
