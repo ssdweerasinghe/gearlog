@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "128769440603",
+    "project_id": "gearlog-dev",
+    "storage_bucket": "gearlog-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:128769440603:android:58ff29ba45b1f58f7e787e",
+        "android_client_info": {
+          "package_name": "com.group23.gearlog"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "128769440603-be7keeodf2ju5dcdk7kgabof0h91tjgi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPM6blxpUXfnytiE3AaAgbGVjO9g7n6lo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "128769440603-be7keeodf2ju5dcdk7kgabof0h91tjgi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
