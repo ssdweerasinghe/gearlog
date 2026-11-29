@@ -1,0 +1,2 @@
+{ "name": "gearlog-scripts", "private": true, "type": "module",
+  "dependencies": { "firebase-admin": "^12.6.0", "pdf-parse": "^1.1.1" } }
